@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Spare Cycles Lab <sparecycleslab@gmail.com>
+# Author: Spare Cycles Lab <sparecycleslab@gmail.com>
+#
+# X Unfollow configuration
+# ========================
+# `./xunfollow.py init` copies this file to config.toml (readable only by you, mode 600)
+# and fills in your Client ID and account. You can then edit config.toml with any text editor.
+#
+# Format: TOML (https://toml.io). Lines starting with # are comments. Text values go in "quotes".
+# Numeric settings must be unquoted integers of 0 or more. Keep each setting on one line, inside its [section].
+# config.toml holds your app credentials: never share it or commit it to Git.
+
+
+[app]
+# Your X developer app (https://console.x.com -> your app -> "Keys and tokens").
+# The "OAuth 2.0 Client ID" (not the API key / consumer key).
+client_id = ""
+# Leave empty for a "Native App" (public client, recommended). Only "Web App" / "Automated App"
+# types have a Client Secret.
+client_secret = ""
+# Must match the Callback URI in your app's user authentication settings exactly.
+redirect_uri = "http://127.0.0.1:8765/callback"
+# OAuth permissions requested at sign-in. follows.write is needed to unfollow;
+# offline.access issues a refresh token so sign-in is not required again every two hours.
+scopes = "tweet.read users.read follows.write offline.access"
+
+
+[account]
+# The X account this tool is allowed to act for. Before any unfollow the tool checks that you are
+# signed in as exactly this account and aborts otherwise. Set at least one of the two;
+# if both are empty, nothing will ever be unfollowed.
+# Your handle without the @, e.g. "jack".
+expected_username = ""
+# Your numeric X user ID, as text in quotes (shown by `whoami` after `auth`).
+expected_user_id = ""
+
+
+[limits]
+# Most unfollows in one `run` (the --max option overrides this for a single run).
+max_unfollow_per_run = 25
+# Most unfollow requests per local calendar day, across all runs.
+daily_unfollow_cap = 40
+# Random pause between two unfollows, in seconds. The tool never pauses for less than 10 s, even if a lower value is set.
+delay_min_seconds = 20
+delay_max_seconds = 40
+# The defaults are conservative. X's terms of service and API policy restrict automated, aggressive, or bulk unfollowing.
+
+
+[timeouts]
+# Seconds to wait for X to answer one request before giving up.
+http_timeout_seconds = 30
+# Seconds `auth` waits for you to approve the app in the browser (the --timeout option overrides it).
+auth_callback_timeout_seconds = 300
+# Refresh the access token when it has less than this many seconds left.
+token_refresh_margin_seconds = 60
+
+
+[files]
+# Default unfollow list CSV for `build` (--source overrides it). Relative paths are relative to the
+# data folder (the same folder as this config after `init`). An absolute path is used as-is.
+source_csv = "unfollow.csv"
+
+
+[x_api]
+# X endpoints. Only change these if X moves them.
+api_base = "https://api.x.com"
+authorize_url = "https://x.com/i/oauth2/authorize"
+
+
+# Protected accounts: never unfollowed, even if they appear in an unfollow list, an --extra-ids /
+# --extra-csv list, or a hand-edited queue. Add one [[protected_accounts]] block per account.
+# Give user_id (numeric, in quotes; survives handle changes) and/or username (without @).
+# An account matches if either its ID or its handle (case-insensitive) matches.
+# With no blocks (the default), nothing is protected. Uncomment and edit the example to add one.
+
+# [[protected_accounts]]
+# username = "example"
+# user_id = "123456789"
+# note = "reason this account is retained"

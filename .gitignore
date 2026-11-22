@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Spare Cycles Lab <sparecycleslab@gmail.com>
+# Author: Spare Cycles Lab <sparecycleslab@gmail.com>
+# Secrets and personal config (never commit). config.example.toml is tracked.
+# User data lives in data/ (ignored below). These root names are a safety net
+# for leftover files from older layouts.
+config.toml
+tokens.json
+*.token
+.env
+.env.*
+*.pem
+*.key
+
+# Runtime state and results
+queue.json
+progress.json
+results.csv
+*.log
+
+# Personal data (following lists, evaluations, unfollow lists)
+data/
+*.csv
+!tests/**/*.csv
+
+# Local environments and temp files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.tmp/
+*.tmp
+*.bak
+*.bak-*
+.pytest_cache/
+.DS_Store

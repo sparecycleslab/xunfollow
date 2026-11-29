@@ -1,12 +1,10 @@
 # X Unfollow
 
-## Companion Grok Bot
-
-A companion Grok Bot, **X Unfollow** by Spare Cycles Lab, is available at [x.ai/bot/WdgjfVudWQ6mJFSaHHzcK](https://x.ai/bot/WdgjfVudWQ6mJFSaHHzcK). It reads an account's following list with read-only access, evaluates each account against criteria defined by the owner, and classifies the accounts as keep, review, or unfollow, with a reason for each decision. It produces an unfollow CSV that this tool accepts as input, and it guides the owner step by step through creating the required X developer app. The bot never follows, unfollows, or blocks accounts itself; every unfollow is carried out by the owner with this tool.
-
 X Unfollow unfollows a curated list of X accounts through the official X API v2. It does not use browser automation, Selenium, cookies, or scraping. It is a single Python script (`xunfollow.py`) that depends only on the Python standard library.
 
 On 16 April 2026, X's developer changelog ([docs.x.com/changelog](https://docs.x.com/changelog)) stated that "Following, Likes, and Quote-Posts via the API have been removed from all self-serve tiers," effective 20 April 2026. It is not certain from that wording whether the unfollow endpoint remains available to a given account. A first-test run (exactly one unfollow) is the practical verification. If X responds with HTTP 403, the tool stops and explains the refusal.
+
+A companion Grok Bot, **X Unfollow**, is available at [x.ai/bot/WdgjfVudWQ6mJFSaHHzcK](https://x.ai/bot/WdgjfVudWQ6mJFSaHHzcK). It reads an account's following list with read-only access, evaluates each account against criteria defined by the owner, and classifies the accounts as keep, review, or unfollow, with a reason for each decision. It produces an unfollow CSV that this tool accepts as input, and it guides the owner step by step through creating the required X developer app. The bot never follows, unfollows, or blocks accounts itself; every unfollow is carried out by the owner with this tool.
 
 ## Features
 

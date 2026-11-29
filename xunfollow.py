@@ -12,7 +12,7 @@ Settings live in config.toml (template: config.example.toml). Needs Python 3.11+
 from __future__ import annotations
 
 # Release metadata; VERSION is the alias used by --version and the HTTP User-Agent.
-__version__ = "2.0.2"
+__version__ = "2.0.3"
 __author__ = "Spare Cycles Lab <sparecycleslab@gmail.com>"
 __license__ = "MIT"
 VERSION = __version__
